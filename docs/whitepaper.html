@@ -3,245 +3,162 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<title>RTNC Whitepaper v1.0</title>
+<title>RTNC Whitepaper v1.1 — Review Draft</title>
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
-<link href="docs.css" rel="stylesheet"/>
+<link rel="stylesheet" href="docs.css"/>
 </head>
 <body>
 <div class="docs-wrapper">
 
-<aside class="docs-sidebar">
-<div class="docs-logo">RTNC</div>
-<div class="docs-subtitle">Retinecy Network – Documentation</div>
-<div class="docs-nav-section-title">Core Docs</div>
-<ul class="docs-nav">
-<li><a class="active" href="whitepaper.html">Whitepaper</a></li>
-<li><a href="mining.html">Mining Paper</a></li>
-<li><a href="governance.html">Governance Charter</a></li>
-<li><a href="bylaws.html">Foundation Bylaws</a></li>
-</ul>
-<div class="docs-nav-section-title">Guides</div>
-<ul class="docs-nav">
-<li><a href="node-mining-quickstart.html">Node &amp; Mining Quickstart</a></li>
-<li><a href="testnet-setup.html">Testnet &amp; Regtest Setup</a></li>
-<li><a href="troubleshooting.html">Troubleshooting</a></li>
-</ul>
-<div class="docs-nav-section-title">Reference</div>
-<ul class="docs-nav">
-<li><a href="faq.html">FAQ</a></li>
-<li><a href="glossary.html">Glossary</a></li>
-<li><a href="dev-overview.html">Developer Overview</a></li>
-<li><a href="architecture.html">Architecture</a></li>
-<li><a href="downloads.html">Downloads</a></li>
-</ul>
-<div class="docs-nav-section-title">Navigation</div>
-<ul class="docs-nav">
-<li><a href="index.html">Docs Home</a></li>
-<li><a href="../index.html">← Back to Main Site</a></li>
-</ul>
-<p class="docs-meta">
-    RTNC Core Documentation • Non-financial, protocol and governance references.
-  </p>
-</aside>
+<aside class="docs-sidebar"><div class="docs-logo">RTNC</div><div class="docs-subtitle">Retinecy Network Coin · Documentation</div><nav aria-label="Documentation"><ul class="docs-nav"><li><a href="index.html">Docs Home</a></li><li><a class="active" aria-current="page" href="whitepaper.html">Whitepaper</a></li><li><a href="mining-overview.html">Mining Overview</a></li><li><a href="mining.html">Mining Rules</a></li><li><a href="governance.html">Governance</a></li><li><a href="bylaws.html">Organization Status</a></li><li><a href="node-mining-quickstart.html">Node &amp; Mining Quickstart</a></li><li><a href="testnet-setup.html">Test Networks</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li><li><a href="faq.html">FAQ</a></li><li><a href="glossary.html">Glossary</a></li><li><a href="dev-overview.html">Developer Overview</a></li><li><a href="architecture.html">Architecture</a></li><li><a href="downloads.html">Downloads &amp; Status</a></li><li><a href="funding-transparency.html">Funding Transparency</a></li><li><a href="genesis-block.html">Genesis &amp; Launch Status</a></li></ul><ul class="docs-nav"><li><a href="../index.html">Back to Main Site</a></li><li><a href="https://github.com/AegisRNTC/rtnc-core">RTNC Core Source</a></li></ul></nav><p class="docs-meta">Development review · December 24, 2026</p></aside>
 
 <main class="docs-main">
 <header class="docs-main-header">
-<h1>RTNC Whitepaper v1.0</h1>
-<p>Fair-launch proof-of-work blockchain with a focus on transparency, stability, and legal simplicity.</p>
+<h1>RTNC Whitepaper v1.1 — Review Draft</h1>
+<p>Fair-launch proof-of-work network: predictable issuance, public verification and phased mining participation.</p>
+<p><strong>Updated December 24, 2026.</strong> This draft records design decisions and distinguishes them from tested software. It is not a mainnet launch announcement.</p>
 </header>
 <section>
 <h2>1. Executive Summary</h2>
-<p>
-          Retinecy Network Coin (RTNC) is a fair-launch, open-source, proof-of-work blockchain designed to be a
-          transparent and predictable digital utility. There is no premine, no insider allocation, no token sale, and
-          no staking or yield programs. The protocol does not promise profit, yield, or price performance.
-        </p>
-<p>
-          RTNC is built as a long-term public infrastructure project: a chain that aims to be boring, consistent, and
-          honest, instead of speculative and opaque.
-        </p>
+<p>Retinecy Network Coin (RTNC) is an open-source proof-of-work blockchain project with a planned maximum supply of 10,000,000,000 RTNC and a target block interval of 30 seconds on average. It is intended to launch fairly, without a premine, ICO, insider allocation or a private production-mining advantage.</p>
+<p>The selected issuance design, Candidate B, reduces block subsidies progressively rather than through abrupt halving events. The mining roadmap targets early CPU participation, a subsequent GPU phase and eventual ASIC participation. Hardware suitability and transition mechanisms require technical qualification before launch.</p>
+<p>Miners receive the full block subsidy. Before cumulative mined issuance reaches 6 billion RTNC, miners also receive all transaction fees. Beginning at that milestone, the initial funding allocation is 50% of transaction fees to miners and 50% to a miner-protection reserve. After primary issuance, fees first cover the 0.75 RTNC per-block baseline. During reserve rebuilding and supply restoration, fees above that baseline are split 50% to miners, 40% to the reserve and 10% to burning, as described in Section 8. This is the only protocol fund proposed in this draft. There is no separate development-fund or founder allocation from block subsidies.</p>
+<p>RTNC does not promise mining profitability, investment returns, a guaranteed market price or guaranteed reserve payouts. The reserve is intended to support miners in the expected ASIC era; it is not a price peg or a redemption promise.</p>
 </section>
 <section>
-<h2>2. Introduction</h2>
-<p>
-          Most blockchains claim transparency, but many hide complex token games, insider allocations, or governance
-          capture behind technical language. RTNC takes the opposite approach: the economics are simple, the rules are
-          fixed, and the governance is strictly limited to documentation and tooling.
-        </p>
-<p>
-          RTNC is not a financial product. It is a decentralized protocol that anyone can mine, use, or build on. The
-          design goal is long-term trust built through understandable rules, not marketing.
-        </p>
+<h2>2. Purpose and Design Scope</h2>
+<p>RTNC aims to provide understandable issuance rules, verifiable transactions, accessible early participation and clear reporting. Its usefulness must come from reliable operation and applications people choose to use.</p>
+<p>RTNC's scope is a fair-launch proof-of-work network with predictable issuance, public verification and a fee-funded miner-protection reserve.</p>
 </section>
 <section>
 <h2>3. Core Principles</h2>
-<h3>3.1 Fairness</h3>
-<p>
-          RTNC launches without a premine, without early access, and without private mining periods. The first block is
-          mined under the same rules every later miner will follow. No special privilege is granted based on capital,
-          connections, or status.
-        </p>
+<h3>3.1 Fair Launch</h3>
+<p>Production mining is intended to begin under publicly announced rules. Development chains and private regtest coins have no monetary value and will not be carried into the production chain. Testing before launch does not constitute a production premine.</p>
 <h3>3.2 Transparency</h3>
-<p>
-          The protocol and ecosystem are designed so that key behaviors are easy to inspect: emission, mining
-          distribution, governance discussions, and foundation activities. Hidden mechanisms are intentionally avoided.
-        </p>
-<h3>3.3 Simplicity</h3>
-<p>
-          The protocol avoids complex economic games like rebasing, bonding curves, synthetic yields, or embedded
-          derivatives. A simpler protocol is easier to reason about, harder to manipulate, and more resilient over time.
-        </p>
-<h3>3.4 Longevity</h3>
-<p>
-          RTNC is designed to run for decades. The emphasis is on steady emission, sustainable mining, and governance
-          structures that do not depend on hype or short-term speculation.
-        </p>
+<p>Source code, issuance specifications, test evidence and release checksums should allow independent review. Planned functionality must be identified separately from implemented and tested behaviour. Future reserve inflows, spending and balances require public reporting rules.</p>
+<h3>3.3 Predictability</h3>
+<p>Supply and fee-allocation rules must be explicit and independently verifiable. No person should be described as able to override consensus merely by issuing an instruction. Software changes and their adoption must be documented honestly rather than presented as technically impossible.</p>
+<h3>3.4 Long-Term Operation</h3>
+<p>Design priorities include maintainable software, backup and recovery, distributed validation, sustainable operation and clear limitations. Neither longevity nor resistance to every failure can be guaranteed.</p>
 </section>
 <section>
 <h2>4. System Architecture</h2>
-<p>
-          RTNC is structured into several conceptual layers. These are not separate products; they are different
-          perspectives on how the system is organized.
-        </p>
-<h3>4.1 Layer 0 – Base Rules</h3>
-<p>
-          Layer 0 defines the core rules of the protocol: consensus, emission schedule, block timing, transaction
-          validation, and script behavior. These rules are not subject to governance votes and are intended to remain
-          stable.
-        </p>
-<h3>4.2 Layer 1 – Core Network</h3>
-<p>
-          The core network layer handles peer-to-peer communication, block propagation, mempool behavior, and basic
-          wallet interaction. This is the “plumbing” that keeps nodes connected and synchronized.
-        </p>
-<h3>4.3 Layer 2 – Transparency Stack</h3>
-<p>
-          Above the core network, RTNC emphasizes a set of transparency tools: block explorers, hash distribution
-          monitors, risk metrics (such as RMNSI v2), and stability indicators (such as EMAVP v2). These tools do not
-          control the chain; they expose how it is behaving.
-        </p>
-<h3>4.4 Layer 3 – Ecosystem Layer</h3>
-<p>
-          Applications built on top of RTNC live at this layer: wallets, merchant tools, research dashboards, and other
-          utilities. RTNC does not give protocol-level advantages to any ecosystem participant.
-        </p>
-<h3>4.5 Layer 4 – Governance Layer</h3>
-<p>
-          Human governance, including documentation, proposal handling, and non-profit foundation operations, is
-          considered the outermost layer. Governance can help coordinate and explain the protocol, but it cannot change
-          tokenomics or consensus rules.
-        </p>
+<h3>4.1 Consensus and Issuance</h3>
+<p>Full nodes verify proof of work, transactions and issuance rules. The selected issuance model is defined by block height and integer amounts. The planned reserve fee allocation requires its own consensus implementation and tests; approval of the policy is not evidence that the current software enforces it.</p>
+<h3>4.2 Peer-to-Peer Network</h3>
+<p>Nodes exchange and validate blocks and transactions. The present coordinated private test uses regtest over Tailscale. A public production network has different connectivity, discovery and performance requirements.</p>
+<h3>4.3 Wallets and Tools</h3>
+<p>Wallets construct and sign transactions. Local authenticated RPC supports node and wallet operations. RPC access should remain restricted to trusted local use unless a separately secured deployment is deliberately configured.</p>
+<h3>4.4 Transparency Tools</h3>
+<p>Explorers, supply reporting, mining-distribution views and reserve reporting are intended to expose verifiable information. Website mock-ups and placeholders are not live telemetry. This draft does not specify an operational RMNSI or EMAVP mechanism.</p>
+<h3>4.5 Coordination</h3>
+<p>Development coordination, documentation and reserve administration are distinct responsibilities. Detailed reserve authority and oversight remain to be specified.</p>
 </section>
 <section>
-<h2>5. Consensus Mechanism</h2>
-<p>
-          RTNC uses proof-of-work with a target block time of ten minutes. Nodes compete to find a hash below a
-          difficulty target, and the longest valid chain is considered canonical. Difficulty adjusts over time to keep
-          block times near the target.
-        </p>
-<p>
-          The consensus mechanism does not include staking, slashing, governance voting, or financial redistribution
-          beyond block rewards and transaction fees.
-        </p>
+<h2>5. Consensus and Block Timing</h2>
+<p>The planned target is <strong>one block every 30 seconds on average</strong>: approximately 120 blocks per hour or 2,880 per day at that average. Individual blocks can arrive sooner or substantially later. Difficulty adjustment is intended to maintain the long-run target as mining participation changes.</p>
+<p>Miners propose blocks; full nodes independently validate them. Among valid competing branches, cumulative proof of work determines chain selection. Block production is not a fixed timer, and a first confirmation is not irreversible settlement.</p>
+<p>The 30-second target remains the selected design unless network testing or a concrete technical requirement justifies revision. Propagation, validation time, competing blocks, difficulty behaviour and geographically distributed participation require qualification before launch. The launcher's 30-second spacing between regtest generation requests is not a production consensus test.</p>
 </section>
 <section>
 <h2>6. Emission and Supply</h2>
-<p>
-          RTNC has a fixed maximum supply of 10,000,000,000 RTNC. New coins are introduced through block rewards
-          according to a predefined emission schedule. Emission decays over time in a smooth, predictable way to avoid
-          sharp halving shocks.
-        </p>
-<p>
-          The emission schedule cannot be manually altered by governance, the foundation, or developers.
-        </p>
+<p>The intended hard cap is <strong>10,000,000,000 RTNC</strong>. New issuance is through mining, with no premine or ICO. Candidate B is the selected progressively declining subsidy schedule.</p>
+<table><caption>Selected Candidate B milestones</caption><thead><tr><th>Approximate years</th><th>Block height</th><th>Cumulative issuance</th></tr></thead><tbody>
+<tr><td>0</td><td>0</td><td>0 RTNC</td></tr>
+<tr><td>2.8</td><td>2,945,376</td><td>3 billion RTNC</td></tr>
+<tr><td>7</td><td>7,363,440</td><td>6 billion RTNC</td></tr>
+<tr><td>20</td><td>21,038,400</td><td>9 billion RTNC</td></tr>
+<tr><td>40</td><td>42,076,800</td><td>9.999 billion RTNC</td></tr>
+</tbody></table>
+<p>Calendar estimates assume 30-second average blocks. The schedule is height-based: elapsed calendar time can vary. The selected reference starts at approximately 1,046.13297340 RTNC per block and reaches a final primary reward of 0.75 RTNC. Exact integer rules and boundary behaviour take precedence over rounded summaries.</p>
+<p>The 40-year milestone is 9.999 billion, not the full 10-billion cap. The remaining allowance of up to 1 million RTNC is reserved for conditional emergency residual issuance after the reserve is exhausted, as described in Section 8. It is not an unconditional continuing subsidy. The exact implementation must enforce the 10-billion cumulative-issuance ceiling.</p>
+<p>Recorded development checks include full-height comparison of the selected monetary schedule and private-node restart, reindex and synchronization checks. These checks do not qualify the final mining algorithm, public-network performance or the newly selected fee split.</p>
 </section>
 <section>
-<h2>7. Mining Phases</h2>
-<p>
-          To balance fairness and long-term security, RTNC mining is conceptually divided into three phases:
-          CPU-focused early mining, GPU-dominant growth, and eventual ASIC security.
-        </p>
-<h3>7.1 CPU Phase</h3>
-<p>
-          The initial phase favors CPU mining to lower the entry barrier and distribute supply more widely. This period
-          is intended to last roughly eighteen months, depending on real-world conditions and software maturity.
-        </p>
+<h2>7. Mining Participation Phases</h2>
+<p>The roadmap uses cumulative issuance milestones rather than guaranteed hardware dates.</p>
+<h3>7.1 CPU-Focused Phase</h3>
+<p>The initial design targets CPU participation through the first 3 billion RTNC, approximately 2.8 years at the selected average interval. The aim is accessible early participation. A CPU label alone cannot guarantee that GPUs or specialized hardware have no advantage.</p>
 <h3>7.2 GPU Phase</h3>
-<p>
-          As the network grows, GPU miners are expected to take over due to higher hash rates and efficiency. This
-          naturally increases chain security while still allowing participation from non-industrial miners.
-        </p>
+<p>The next 3 billion RTNC are associated with the GPU phase, taking cumulative issuance from 3 billion to 6 billion, approximately years 2.8 to 7. Final proof-of-work choices, transitions and available mining software require separate qualification.</p>
 <h3>7.3 ASIC Phase</h3>
-<p>
-          Over the long term, specialized hardware (ASICs) may emerge and dominate hashing. At that stage, RTNC inherits
-          the same kind of industrial security profile found in other mature proof-of-work chains.
-        </p>
+<p>ASIC participation is planned from the 6-billion issuance milestone. ASIC dominance is an expectation, not a fact that the protocol can infer solely from supply. The reserve-fee trigger remains the issuance milestone regardless of which hardware is actually operating.</p>
+<p>Present Candidate 0.2 test mining uses bounded, paced regtest generation. It is not the final CPU/GPU/ASIC mining algorithm.</p>
 </section>
 <section>
-<h2>8. Governance Model</h2>
-<p>
-          Governance in RTNC is deliberately narrow. It manages documentation, software coordination, and transparency
-          tools, but does not control protocol economics or token distribution.
-        </p>
-<p>
-          Governance uses open discussion and rough consensus rather than token-weighted voting. Ownership of RTNC
-          tokens does not grant formal governance authority.
-        </p>
+<h2>8. Rewards, Fees and the Miner-Protection Reserve</h2>
+<h3>8.1 Purpose and Funding</h3>
+<p>The reserve is intended to temporarily stabilize miner rewards during unusually low network activity or crypto-market downturns, giving miners time to adjust costs and operations. It supports a reward baseline in RTNC units, not a guaranteed fiat income, hardware return or debt repayment. This is the only protocol fund proposed in this draft.</p>
+<table><thead><tr><th>Stage</th><th>Block subsidy</th><th>Transaction-fee allocation</th></tr></thead><tbody>
+<tr><td>Before 6 billion RTNC mined</td><td>100% to miners</td><td>100% to miners</td></tr>
+<tr><td>From 6 billion through primary issuance</td><td>100% to miners</td><td>Initial reserve funding: 50% to miners; 50% to reserve</td></tr>
+<tr><td>After primary issuance at 9.999 billion</td><td>Conditional emergency residual issuance only</td><td>Fees first cover the 0.75 RTNC baseline. During reserve rebuilding and supply restoration, excess fees split 50% to miners, 40% to the reserve and 10% to burning.</td></tr>
+</tbody></table>
+<p>Reserve funding starts at 6 billion cumulative issuance, the planned ASIC-era milestone, so earlier CPU/GPU-era fees do not fund this reserve. The reserve target is not yet fixed; the discussed figure of approximately 790,000 RTNC is provisional. The recovery allocation and its stopping conditions are described below. Once the reserve is full and outstanding supply has returned to 9.999 billion RTNC, 100% of transaction fees go to miners.</p>
+<h3>8.2 Support Activation and Recovery</h3>
+<p>The following support cycle applies after primary issuance. The baseline is 0.75 RTNC per block, the final primary block reward. Transaction fees go to miners first. When support is active, the reserve covers only the shortfall between fees and that baseline; no reserve payment is due for a block whose fees already cover the baseline.</p>
+<table><thead><tr><th>Condition</th><th>Response</th></tr></thead><tbody>
+<tr><td>Fees remain below the baseline for 48 continuous hours</td><td>Activate support using available reserve funds first. If the reserve is empty, use emergency residual issuance within the hard cap. There is no minimum reserve-percentage requirement or initial residual-issuance bridge.</td></tr>
+<tr><td>Fees reach or exceed 0.75 RTNC per block</td><td>Pause reserve payouts immediately and begin the recovery period. No shortfall means no top-up.</td></tr>
+<tr><td>Fees fall below the baseline during recovery</td><td>Reset the recovery timer and immediately resume shortfall support from the reserve while funds remain, or from emergency residual issuance when the reserve is empty and issuance allowance remains.</td></tr>
+<tr><td>Fees stay at or above the baseline for 14 consecutive days</td><td>End the support cycle and reset its activation and recovery timers. This resets the cycle, not the reserve balance.</td></tr>
+<tr><td>A fresh downturn follows a completed recovery</td><td>Apply the same 48-hour activation rule. Use available reserve funds first, then emergency residual issuance if the reserve is empty and issuance allowance remains.</td></tr>
+</tbody></table>
+<p>Forecasts may inform monitoring and historical stress tests, but are not an additional activation requirement. Support must not depend on an unverified prediction of future market prices. Historical downturns and simulated low-activity periods will be used to evaluate the proposed rules; this draft does not claim those tests have been completed.</p>
+<h3>8.3 Reserve Exhaustion and Emergency Residual Issuance</h3>
+<p>The reserve covers fee shortfalls until its available balance reaches zero. Only then does emergency residual issuance take over, covering the shortfall up to the 0.75 RTNC per-block baseline and only within the remaining cumulative-issuance allowance. Reserve support and emergency residual issuance are sequential support sources, not concurrent subsidies. No minimum reserve-percentage requirement applies to activation or restart.</p>
+<p>New issuance stops permanently at 10 billion cumulatively issued RTNC, including primary and emergency issuance. Reserve transfers redistribute existing coins and do not create new supply. The hard cap takes precedence over a reward target; once emergency issuance is exhausted and reserve support is unavailable, miners depend on transaction fees. The system cannot guarantee support throughout an indefinite downturn.</p>
+<p>During emergency residual support, sufficient fees pause new issuance immediately. A shortfall before the 14-day recovery requirement is completed resumes support from available reserve funds first, or residual issuance if the reserve is empty, within the cap; 14 consecutive days of sufficient fees end and reset the cycle. During recovery, reserve rebuilding and supply restoration use the 50% miner / 40% reserve / 10% burn split on fees above the baseline, subject to the targets below.</p>
+<h3>8.4 Reserve Rebuilding and Supply Restoration</h3>
+<p>Once conditions recover, transaction fees first provide the 0.75 RTNC per-block baseline to miners. Only the amount above that baseline is subject to the recovery split; the baseline itself is not divided or burned.</p>
+<table><caption>Excess-fee allocation during reserve rebuilding and supply restoration</caption><thead><tr><th>Destination</th><th>Share of fees above 0.75 RTNC per block</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>Miners</td><td>50%</td><td>Additional miner compensation above the baseline</td></tr>
+<tr><td>Miner-protection reserve</td><td>40%</td><td>Replenish the reserve up to its approved target</td></tr>
+<tr><td>Burn</td><td>10%</td><td>Permanently remove coins until outstanding supply returns to 9.999 billion RTNC</td></tr>
+</tbody></table>
+<p>For example, with 1.00 RTNC in fees, miners first receive 0.75 RTNC. The remaining 0.25 RTNC is divided into 0.125 RTNC for miners, 0.100 RTNC for the reserve and 0.025 RTNC burned. This example applies while both rebuilding and supply-restoration allocations are active.</p>
+<p>Reserve contributions stop at the approved reserve target. Burning can continue after the reserve is full, but stops when outstanding supply reaches 9.999 billion RTNC; if supply is already at or below that level, no supply-restoration burn is required. Here, outstanding supply means cumulative issuance minus protocol-verifiable burns, including coins held in the reserve. The exact supply-accounting implementation remains subject to verification.</p>
+<p><strong>Return to full miner fees:</strong> once the reserve is topped up to its approved target and outstanding supply has returned to 9.999 billion RTNC, reserve contributions and supply-restoration burning end. Miners then receive 100% of transaction fees, including all fees above the 0.75 RTNC baseline. A later downturn remains subject to the support and recovery rules above.</p>
+<p>When either target is reached, its allocation returns to miners immediately. The following percentages apply only to fees above the 0.75 RTNC per-block baseline, which miners receive first.</p>
+<table><caption>Recovery fee splits as targets are completed</caption><thead><tr><th>Condition</th><th>Miners</th><th>Reserve</th><th>Burn</th></tr></thead><tbody>
+<tr><td>Reserve below target and outstanding supply above 9.999 billion RTNC</td><td>50%</td><td>40%</td><td>10%</td></tr>
+<tr><td>Supply restored to 9.999 billion first; reserve still below target</td><td>60%</td><td>40%</td><td>0%</td></tr>
+<tr><td>Reserve full first; outstanding supply still above 9.999 billion</td><td>90%</td><td>0%</td><td>10%</td></tr>
+<tr><td>Reserve full and supply-restoration target satisfied</td><td>100%</td><td>0%</td><td>0%</td></tr>
+</tbody></table>
+<p>Once both targets are satisfied, miners receive 100% of all transaction fees. The 9.999-billion figure is an outstanding-supply restoration target; the cumulative issuance hard cap remains 10 billion RTNC. Burning does not reopen that issuance allowance.</p>
+<h3>8.5 Specification and Implementation Work</h3>
+<p>These are selected design rules, not a claim that the present software implements them. Pending details include the exact reserve target; fee measurement and averaging; how continuous 48-hour and 14-day periods are enforced on-chain; exact activation blocks; atomic-unit rounding; the final partial reserve payout and exact handover to residual issuance; rounding at the hard cap; and custody, authority and oversight. These cases must be specified and tested before production.</p>
+<p>Implementation details still needed for burning include the verifiable burn mechanism, exact supply accounting, and rounding at the supply-restoration target. Burning does not reopen the cumulative issuance cap. The term “miner-protection reserve” does not imply an insurance contract or guaranteed coverage.</p>
 </section>
 <section>
-<h2>9. Transparency Systems</h2>
-<p>
-          RTNC’s transparency systems are designed to make the network’s behavior easy to inspect without creating new
-          financial features. Examples include:
-        </p>
-<ul>
-<li>Block explorers that show blocks, transactions, and fees.</li>
-<li>Hash distribution monitors to highlight miner concentration.</li>
-<li>RMNSI v2 to track network health and decentralization risk.</li>
-<li>EMAVP v2 to expose timing and volatility characteristics.</li>
-</ul>
-<p>
-          These are information tools only. They do not manage funds or intervene in protocol behavior.
-        </p>
+<h2>9. Governance and Maintenance</h2>
+<p>RTNC's existing documentation model emphasizes public discussion and coordination around source code, documentation and tooling. Holding coins or operating mining hardware does not by itself establish a special governance entitlement in this draft.</p>
+<p>The implementation must enforce the published issuance and fee rules. Any proposed software or policy changes must be distinguished from existing consensus behaviour. Reserve oversight and dispute handling need an explicit specification; no unspecified person or body is granted reserve-spending powers by this document.</p>
 </section>
 <section>
-<h2>10. RTNC Foundation</h2>
-<p>
-          The RTNC Foundation is a non-profit organization intended to support the ecosystem. It can fund open-source
-          development, infrastructure, audits, and documentation. It cannot control user funds, adjust token supply, or
-          guarantee financial returns.
-        </p>
+<h2>10. Public Verification and Project Organization</h2>
+<p>Planned reporting includes release provenance, checksums, issuance progress, network state and, once activated, reserve contributions and authorized spending. Reporting must identify its source, network and update time. Test-chain balances must not be presented as production supply.</p>
+<p>Organizations may support development, infrastructure and audits. This draft does not assert that a foundation has been incorporated, that legal identity escrow is in place or that independent professional oversight has been appointed. Any future entity and its powers should be documented when established.</p>
 </section>
 <section>
 <h2>11. Ecosystem and Use Cases</h2>
-<p>
-          RTNC can be used as digital cash, a settlement layer, a timestamping tool, or a base for research and
-          experimentation. The protocol does not enforce a specific use case or business model.
-        </p>
-<p>
-          RTNC does not promise profit, passive income, or a particular price trajectory. Any economic value that
-          emerges is a side effect of real-world usage and market behavior, not a goal encoded into the protocol.
-        </p>
+<p>Work is underway toward expanding RTNC’s utility as a payment option across several product and service categories. Specific uses will be announced as development and implementation progress. Availability, timing, adoption and commercial success are not guaranteed.</p>
+<p>Potential uses include person-to-person transfers, merchant applications, settlement tools and research. Adoption and market value are uncertain. No application, listing, exchange service, income stream or market price is guaranteed.</p>
+<p>The miner-protection reserve described in Section 8 is the only protocol fund proposed in this draft. RTNC does not include a reserve-derived price floor or token-holder yield program.</p>
 </section>
 <section>
-<h2>12. Legal Classification</h2>
-<p>
-          RTNC is structured to avoid classification as a security. There are no token sales, no investor pools, no
-          profit-sharing agreements, and no promises of yield. The protocol is non-custodial, and users hold their own
-          keys.
-        </p>
+<h2>12. Risks and Legal Status</h2>
+<p>This is a technical and policy draft, not a legal classification or approval. Applicable obligations depend on the actual activities, entities, services and jurisdictions involved. Describing a system as open-source or non-custodial does not itself determine its legal treatment.</p>
+<p>Risks include software defects, key loss, reorganizations, insufficient mining participation, hardware and electricity costs, network outages, liquidity constraints and reserve shortfalls. Transactions can lose confirmations during reorganizations. Wallet backups and recovery procedures require testing; no seed-phrase support is promised here.</p>
+<p>The protocol does not promise profit, yield, price stability or guaranteed reserve payouts. Funds or coins contributed to a reserve should not be assumed recoverable on demand.</p>
 </section>
 <section>
-<h2>13. Philosophy and Long-Term Vision</h2>
-<p>
-          The core philosophy behind RTNC is that a system that cannot lie does not need to be loud, flashy, or clever
-          to survive. Over the long term, consistent and understandable behavior is more trustworthy than aggressive
-          marketing or complex token engineering.
-        </p>
-<p>
-          RTNC aims to be the chain that quietly does the right thing, year after year, without needing to bend rules or
-          overpromise what it can deliver.
-        </p>
+<h2>13. Development Status and Launch Qualification</h2>
+<p>As of December 22, 2026, coordinated private regtest qualification is underway. Test coins have no monetary value, no production redemption and no carryover to launch. Private test access is not privileged production mining.</p>
+<p>Windows Candidate 0.1 and 0.2 packages have received antivirus detections. Candidate 0.2 has been submitted to Microsoft for review; the last reported status is “In progress.” Windows package distribution remains paused. Source review, payload comparisons and launcher rebuild checks provide evidence but do not establish a completed independent security audit or vendor clearance.</p>
+<p>Outstanding launch work includes qualifying final proof of work and hardware transitions, completing consensus specifications, implementing and testing the reserve-fee rule, realistic network testing, resolving distribution concerns and reconciling all documentation. Mainnet launch requires a separate public announcement after qualification; no fixed launch date is guaranteed.</p>
+<p>RTNC's long-term aim is consistent, understandable behaviour that can be verified independently. Claims about implementation and readiness must follow evidence.</p>
 </section>
 </main>
 </div>

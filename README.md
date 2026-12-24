@@ -1,98 +1,31 @@
-Retinecy Network Coin (RTNC)
+# Retinecy Network Coin website — documentation review
 
-A transparency-first digital asset with a verifiable soft-peg floor.
+Static HTML/CSS source for the RTNC website. Review updated December 24, 2026.
 
-RTNC demonstrates that a digital asset can operate without hidden leverage, insider allocations, or speculation-driven mechanics. Every component of RTNC — from block creation to reserve flows — prioritizes transparency, predictability, and public auditability.
+This package is based on the supplied website snapshot; it has not been merged or deployed. Compare it against the current repository before applying it. Preserve any newer independent changes.
 
-This repository contains the live RTNC website, served through GitHub + Cloudflare Pages.
-It includes documentation, governance materials, and transparency tools.
+## Selected design
 
-🌐 Live Website
+- 30-second average target block interval; no premine or ICO.
+- Candidate B milestones: 3B / 6B / 9B / 9.999B at heights 2,945,376 / 7,363,440 / 21,038,400 / 42,076,800.
+- 10-billion cumulative issuance cap. Burning does not reopen the allowance.
+- Full block subsidies to miners; initial fee-funded reserve starts at 6B.
+- After primary issuance: reserve support after a 48-hour shortfall, reserve to zero, then emergency residual issuance within the cap. Fourteen consecutive qualifying days reset the support cycle.
+- Recovery allocations on excess fees only: 50/40/10; 60/40/0; 90/0/10; 100/0/0 as targets finish.
 
-https://retinecycoinrtnc.com
+The whitepaper distinguishes selected policy from implemented and qualified software. The reserve target, exact fee aggregation and timing rules, custody and oversight still require specification. Release status is explicitly the last confirmed report, not a new vendor clearance.
 
-Home
+## Files
 
-Genesis Block (Ceremonial 1)
+- `index.html`: homepage, status and utility overview.
+- `docs/`: current review documents and responsive shared styling.
+- `transparency.html`: reporting status; no live data connection.
+- `_redirects`: compatibility aliases for former document URLs.
 
-Core Principles
+## Preview
 
-Network Transparency
+Run `python3 -m http.server 8000` in this directory and open http://localhost:8000. Root-relative links should be tested through HTTP rather than by double-clicking files. The transparency page retains the original external Tailwind CDN dependency.
 
-Documents (Governance, Mining, Whitepapers)
+Before deployment, verify the current repository diff, confirm release-review status and finish the outstanding policy specifications. No public personal biography, business ownership links or private test-peer addresses are included.
 
-All pages are static, lightweight, and fully open-source.
-
-📂 Repository Structure
-/
-├── index.html            # Main homepage
-├── styles.css            # Unified RTNC theme styling
-├── transparency.html     # Network transparency + dashboards
-├── docs/                 # Governance papers, mining docs, references
-├── favicon-*             # RTNC favicon set (for all devices)
-└── README.md             # This file
-
-📜 Project Principles
-
-1. Open Participation
-Anyone may mine, inspect, or audit the network.
-
-2. Transparency First
-All governance rules, emission models, and reserve mechanics are public.
-
-3. No Insider Allocations
-No premine, no private deals, no privileged classes.
-
-4. Predictable Emission
-Block rewards follow a known schedule; no halving surprises or discretionary changes.
-
-5. Neutral Governance
-Rules exist to maintain safety and stability — not to create speculation.
-
-🪙 Genesis (Ceremonial 1)
-
-RTNC uses a symbolic “Ceremonial 1” block for documentation and demonstration while final mainnet launch parameters are being finalized.
-
-Height: 0
-
-Timestamp: TBD — Mainnet Launch Ceremony
-
-Block Hash: (placeholder for ceremony)
-
-Coinbase Message:
-“Ceremonial 1 RTNC genesis, dedicated to the original cypherpunk who proved it was possible.”
-
-🛠 Tech Stack
-
-Static HTML/CSS (no frameworks)
-
-GitHub Pages (source)
-
-Cloudflare Pages (deployment)
-
-Open governance documentation
-
-Visual identity: RTNC unified dark theme
-
-🔍 Transparency Resources
-
-Governance Charter
-
-Mining Documentation
-
-Transparency Dashboard (early components)
-
-Public proposals & drafts (coming soon)
-
-🤝 Community
-
-This repository does not solicit investment or financial participation.
-RTNC is an open, educational, research-driven network exploring transparent digital-asset design.
-
-📄 License
-
-Open-source under MIT or CC-BY-4.0 (choose one — I can generate the file).
-
-📝 Maintainer
-
-Aegis (RTNC caretaker identity)
+No license is selected or changed by this review; consult the repository's actual licensing records.

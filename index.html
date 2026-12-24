@@ -46,7 +46,7 @@
         <ul>
           <li><a href="transparency.html">Transparency</a></li>
           <li><a href="docs/index.html">Documents</a></li>
-          <li><a href="https://github.com/RETINECY_PLACEHOLDER" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/AegisRNTC/rtnc-core" target="_blank" rel="noopener">GitHub</a></li>
           <li><a href="#donations">Donations</a></li>
         </ul>
       </nav>
@@ -55,6 +55,7 @@
 
   <!-- ================= MAIN ================= -->
   <main>
+<section class="section-status"><div class="container"><h2>Development status — December 24, 2026</h2><p>Selected design: 30-second average blocks, Candidate B issuance and a 10-billion cumulative cap. Private testing is separate from production; test coins have no value or launch carryover. Windows package distribution remains paused in the last confirmed status. <a href="docs/downloads.html">Read release status</a>.</p></div></section>
 
     <!-- ===== HERO SECTION (TITLE + COIN) ===== -->
     <section id="hero" class="hero-section">
@@ -79,7 +80,7 @@
             <p class="hero-links">
               <a href="#genesis">View Genesis Block</a>
               &nbsp;·&nbsp;
-              <a href="docs.html">Open Documentation</a>
+              <a href="docs/index.html">Open Documentation</a>
             </p>
           </div>
 
@@ -169,7 +170,7 @@
                   font-weight="500"
 		  style="text-shadow: 0 0 3px rgba(0,0,0,0.7);"
                 >
-                  ETHOS VERIFIED • RTNC
+                  RETINECY • RTNC
                 </text>
 
                 <!-- Shield outline -->
@@ -219,15 +220,15 @@
 
             <div class="hero-coin-meta">
               <div class="hero-coin-meta-label">
-                Genesis Block Address
+                Production Genesis Status
               </div>
 
               <code class="hero-coin-meta-address">
-                rtnc1xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+                Not yet published
               </code>
 
               <p class="hero-coin-meta-caption">
-                Ceremonial 1&nbsp;RTNC genesis output.
+                Development review; no production address published.
               </p>
             </div>
           </div>
@@ -241,10 +242,9 @@
         <div class="genesis-card">
           <div class="genesis-header">
             <p class="genesis-kicker">RTNC GENESIS BLOCK</p>
-            <h2>Ceremonial 1&nbsp;RTNC Genesis Block</h2>
+            <h2>Genesis and Launch Status</h2>
             <p class="genesis-subtitle">
-              Symbolic launch block used for documentation, ceremony, and testing while the final
-              mainnet parameters are being finalized.
+              Production genesis details will be published with the final qualified release. Private test data is not a production launch or allocation.
             </p>
           </div>
 
@@ -255,18 +255,18 @@
             </div>
             <div class="genesis-meta">
               <div class="genesis-label">Timestamp</div>
-              <div class="genesis-value">TBD – Mainnet launch ceremony</div>
+              <div class="genesis-value">Pending final production qualification</div>
             </div>
             <div class="genesis-meta">
               <div class="genesis-label">Block Hash</div>
               <div class="genesis-value monospace">
-                0000000000000000… (ceremonial placeholder)
+                Not yet published
               </div>
             </div>
             <div class="genesis-meta">
               <div class="genesis-label">Merkle Root</div>
               <div class="genesis-value monospace">
-                0000000000000000… (1&nbsp;RTNC output)
+                Not yet published
               </div>
             </div>
           </div>
@@ -274,7 +274,7 @@
           <div class="genesis-coinbase">
             <div class="genesis-label">Coinbase Message</div>
             <p class="genesis-coinbase-text">
-              “Ceremonial 1&nbsp;RTNC genesis, dedicated to the original cypherpunk who proved it was possible.”
+              Final production message not published here.
             </p>
           </div>
 
@@ -299,6 +299,7 @@
       </div>
     </section>
 
+    <section id="utility" class="section-mission"><div class="container"><h2>Utility in Development</h2><p>Work is underway toward expanding RTNC’s utility as a payment option across several product and service categories. Specific uses will be announced as development and implementation progress. Availability, timing, adoption and commercial success are not guaranteed.</p></div></section>
     <!-- ===== CORE PRINCIPLES ===== -->
     <section id="principles" class="section-principles">
       <div class="container">
@@ -306,7 +307,7 @@
         <div class="principles-grid">
           <article class="principle">
             <h3>Open Participation</h3>
-            <p>Anyone can mine, run a node, or inspect the chain.</p>
+            <p>The fair-launch design provides public access to production mining and node software once qualified.</p>
           </article>
           <article class="principle">
             <h3>No Gates</h3>
@@ -329,8 +330,7 @@
       <div class="container">
         <h2>Network Transparency at a Glance</h2>
         <p>
-          The Transparency Dashboard provides real-time views of network
-          activity, mining conditions, and emission progress.
+          The Transparency page describes planned network reporting. It is not connected to live production telemetry.
         </p>
 
         <div class="transparency-widgets">
@@ -364,8 +364,7 @@
           <article class="card">
             <h3>Run a Full Node</h3>
             <p>
-              Help secure the network by running an RTNC node. Node setup guides
-              cover mainnet, testnet, and regtest environments.
+              Prepare for non-production node testing. Current qualification uses private regtest; production setup requires a separately qualified release.
             </p>
             <a href="/docs/node-mining-quickstart.html" class="card-link">
               Node &amp; Mining Quickstart
@@ -375,10 +374,9 @@
           <article class="card">
             <h3>Start Mining</h3>
             <p>
-              RTNC is a multi-phase proof-of-work chain with CPU, GPU, and ASIC
-              phases. Mining details and parameters are fully documented.
+              The selected roadmap targets CPU, GPU and ASIC participation. The final mining algorithm and transitions still require production qualification.
             </p>
-            <a href="/docs/mining-paper.html" class="card-link">
+            <a href="/docs/mining.html" class="card-link">
               Mining Paper
             </a>
           </article>
@@ -386,10 +384,9 @@
           <article class="card">
             <h3>Explore Testnet &amp; Regtest</h3>
             <p>
-              Developers can experiment safely using RTNC testnet and regtest
-              configurations before deploying to mainnet.
+              Developers can work in explicitly configured test environments. A public testnet or faucet must not be assumed available.
             </p>
-            <a href="/docs/testnet-regtest.html" class="card-link">
+            <a href="/docs/testnet-setup.html" class="card-link">
               Testnet &amp; Regtest Setup
             </a>
           </article>
@@ -406,17 +403,17 @@
             <h3>Core Docs</h3>
             <ul>
               <li><a href="/docs/whitepaper.html">Whitepaper</a></li>
-              <li><a href="/docs/mining-paper.html">Mining Paper</a></li>
-              <li><a href="/docs/governance-charter.html">Governance Charter</a></li>
-              <li><a href="/docs/foundation-bylaws.html">Foundation Bylaws</a></li>
-	      <li><a href="/docs/mining-overview.html">Mining Overview (v1.0)</a></li>
+              <li><a href="/docs/mining.html">Mining Paper</a></li>
+              <li><a href="/docs/governance.html">Governance Charter</a></li>
+              <li><a href="/docs/bylaws.html">Organization Status</a></li>
+	      <li><a href="/docs/mining-overview.html">Mining Overview</a></li>
             </ul>
           </div>
           <div class="docs-column">
             <h3>Guides</h3>
             <ul>
               <li><a href="/docs/node-mining-quickstart.html">Node &amp; Mining Quickstart</a></li>
-              <li><a href="/docs/testnet-regtest.html">Testnet &amp; Regtest Setup</a></li>
+              <li><a href="/docs/testnet-setup.html">Testnet &amp; Regtest Setup</a></li>
               <li><a href="/docs/troubleshooting.html">Troubleshooting</a></li>
             </ul>
           </div>
@@ -425,8 +422,8 @@
             <ul>
               <li><a href="/docs/faq.html">FAQ</a></li>
               <li><a href="/docs/glossary.html">Glossary</a></li>
-              <li><a href="/docs/developer-overview.html">Developer Overview</a></li>
-              <li><a href="/docs/protocol-architecture.html">Protocol Architecture</a></li>
+              <li><a href="/docs/dev-overview.html">Developer Overview</a></li>
+              <li><a href="/docs/architecture.html">Protocol Architecture</a></li>
               <li><a href="/docs/downloads.html">Downloads</a></li>
 	      <li><a href="/docs/funding-transparency.html">Funding Transparency Statement</a></li>
             </ul>
@@ -445,7 +442,7 @@
     <section id="downloads" class="section-downloads">
       <div class="container">
         <h2>Downloads</h2>
-        <p>Placeholder for RTNC Core builds, checksums, and related tools.</p>
+        <p>Windows package distribution is paused in the last confirmed status. Read <a href="docs/downloads.html">Downloads &amp; Status</a> before using any release.</p>
       </div>
     </section>
 
@@ -453,8 +450,7 @@
       <div class="container">
         <h2>Donations</h2>
         <p>
-  	  Donations support documentation, tooling, and transparency infrastructure.
-  	  No token sales. No investment. No financial returns.
+  	  External support, if offered, requires a documented recipient, purpose and reporting process. See <a href="docs/funding-transparency.html">Funding Transparency</a>. No active donation campaign is established by this page.
 	</p>
       </div>
     </section>
@@ -465,7 +461,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-left">
-        <p>&copy; <!-- YEAR --> Retinecy Network. All rights reserved.</p>
+        <p>&copy; 2026 Retinecy Network. All rights reserved.</p>
         <p class="footer-disclaimer">
           RTNC is an open-source protocol. This site provides technical and
           governance documentation and does not offer financial advice.
@@ -474,14 +470,12 @@
       <div class="footer-right">
         <div class="footer-contact">
           <h3>Contact</h3>
-          <p><!-- Placeholder for contact email or form link --></p>
+          <p><a href="https://github.com/AegisRNTC/rtnc-core">RTNC Core repository</a></p>
         </div>
         <div class="footer-social">
           <h3>Social</h3>
           <ul>
-            <li><a href="#">Discord</a></li>
-            <li><a href="#">Telegram</a></li>
-            <li><a href="#">X (Twitter)</a></li>
+            <li><a href="docs/index.html">Project documentation</a></li>
           </ul>
         </div>
       </div>
