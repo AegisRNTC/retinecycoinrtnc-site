@@ -6,6 +6,8 @@ This package is based on the supplied website snapshot; it has not been merged o
 
 ## Selected design
 
+RandomX is selected for the starting CPU-focused phase. Integration, version selection, platform verification and benchmarks remain pending. Later hardware-phase transitions are separate specifications.
+
 - 30-second average target block interval; no premine or ICO.
 - Candidate B milestones: 3B / 6B / 9B / 9.999B at heights 2,945,376 / 7,363,440 / 21,038,400 / 42,076,800.
 - 10-billion cumulative issuance cap. Burning does not reopen the allowance.
